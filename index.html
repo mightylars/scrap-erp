@@ -1,0 +1,467 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misri Shah Scrap ERP Platinum</title>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a1020"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="/static/icon-192.png">
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e5e9f2;--bg:#f3f5fb;--nav:#0a1020;--nav2:#121a33;--primary:#2f5bea;--primary2:#4f7cff;--green:#0f9d6b;--red:#e5484d;--amber:#e8a317;--gold:#f2c14e;--card:#fff;--r:14px;--sh:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);color-scheme:light}
+*{box-sizing:border-box;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background-attachment:fixed;color:var(--ink);background:radial-gradient(1200px 500px at 85% -10%,#e3e9ff 0,transparent 60%),var(--bg);font-size:14px;line-height:1.45}
+h2{font-size:21px;letter-spacing:-.02em;margin:0 0 12px} h3{font-size:16px;letter-spacing:-.01em} h4{margin:.4em 0}
+a{color:var(--primary)}
+.sidebar{width:252px;background:linear-gradient(180deg,var(--nav) 0,var(--nav2) 100%);color:#fff;position:fixed;inset:0 auto 0 0;padding:18px 12px;overflow-y:auto;z-index:30;transition:transform .25s ease;box-shadow:6px 0 30px rgba(10,16,32,.25)}
+.brand{padding:6px 10px 16px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand h3{margin:0;font-size:15px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.brand span{display:inline-block;margin-top:6px;font-size:10.5px;letter-spacing:.12em;color:#94a3b8;border:1px solid rgba(255,255,255,.12);padding:2px 9px;border-radius:99px}
+.sidebar a{display:flex;align-items:center;gap:10px;color:#b6c2d9;padding:10px 13px;text-decoration:none;font-size:13px;font-weight:600;border-radius:10px;margin-bottom:2px;transition:.15s;position:relative}
+.sidebar a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sidebar a.active{background:linear-gradient(90deg,rgba(242,193,78,.18),rgba(242,193,78,.04));color:#fff}
+.sidebar a.active:before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--gold)}
+.main{margin-left:252px;padding:26px 28px 90px;max-width:1500px}
+.topbar{display:none}
+.overlay{display:none}
+.card{background:var(--card);padding:20px;border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px}
+.stat-box{background:var(--card);padding:18px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--primary);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.stat-box:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,23,42,.1)}
+.stat-box h4{margin:0;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.stat-box p{margin:8px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}
+label{font-size:11.5px;font-weight:700;color:#475569;display:block;margin-bottom:5px;letter-spacing:.02em}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d5dbe8;border-radius:10px;font-size:13.5px;background:#fff;color:var(--ink);transition:border .15s,box-shadow .15s;min-height:40px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--primary2);box-shadow:0 0 0 4px rgba(79,124,255,.15)}
+input[readonly]{background:#f6f8fc}
+.btn{background:linear-gradient(180deg,var(--primary2),var(--primary));color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;text-decoration:none;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(47,91,234,.28);transition:.15s;min-height:38px}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)} .btn:active{transform:none}
+.btn.green{background:linear-gradient(180deg,#19b985,var(--green));box-shadow:0 4px 12px rgba(15,157,107,.28)}
+.btn.red{background:linear-gradient(180deg,#f06a6e,var(--red));box-shadow:0 4px 12px rgba(229,72,77,.25)}
+.btn.amber{background:linear-gradient(180deg,#f4bb3d,var(--amber));box-shadow:0 4px 12px rgba(232,163,23,.28);color:#2b1d00}
+.btn.dark{background:linear-gradient(180deg,#3b4763,#27304a);box-shadow:none}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;font-size:13px}
+th{background:#f6f8fd;color:#55627a;font-weight:700;text-transform:uppercase;font-size:10.5px;letter-spacing:.07em;padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th:first-child{border-radius:10px 0 0 10px} th:last-child{border-radius:0 10px 10px 0}
+td{padding:11px 10px;border-bottom:1px solid #eef1f7;font-variant-numeric:tabular-nums}
+tr:hover td{background:#fafbff}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-green{background:#dcf7ea;color:#0b6b48}.b-red{background:#ffe3e4;color:#a1262b}.b-amber{background:#fdf0cf;color:#8a5a00}
+.alert{background:#e7f8f0;color:#0b6b48;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-weight:700;border:1px solid #bfeAd6;border-left:5px solid var(--green);animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.calc-fab{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#0f172a,#1e2a4a);color:#fff;padding:12px 18px;border-radius:99px;cursor:pointer;font-weight:700;box-shadow:0 10px 28px rgba(10,16,32,.35);z-index:40;border:1px solid var(--gold);font-size:13px}
+.calc-pop{display:none;position:fixed;bottom:76px;right:20px;width:300px;max-width:calc(100vw - 32px);background:#0f172a;color:#fff;padding:16px;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:41;border:1px solid #334155}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.calc-grid button{padding:12px;border:0;border-radius:10px;background:#1e293b;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.tycoon-box{border:2px solid #0f172a;padding:24px;max-width:800px;background:#fff;position:relative;overflow:hidden;border-radius:6px}
+.watermark{position:absolute;top:42%;left:15%;font-size:48px;font-weight:800;color:rgba(15,23,42,.04);transform:rotate(-22deg);pointer-events:none;white-space:nowrap}
+.stamp{display:inline-block;padding:4px 12px;border:2px solid;font-weight:800;border-radius:6px;letter-spacing:1px;font-size:12px}
+.bars .row{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:12.5px}.bars .lbl{width:96px;color:var(--muted);font-weight:700}
+.bars .track{flex:1;background:#eef1f8;border-radius:99px;height:14px;overflow:hidden}.bars .fill{height:100%;border-radius:99px}
+.bars .val{width:110px;text-align:right;font-weight:800}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 500px at 15% 10%,rgba(79,124,255,.35),transparent 60%),radial-gradient(700px 500px at 90% 90%,rgba(242,193,78,.22),transparent 60%),linear-gradient(135deg,#070c1a,#141d3a)}
+.login-card{width:100%;max-width:390px;background:rgba(255,255,255,.96);padding:34px 30px;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.login-logo{width:62px;height:62px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,#1b2650,#0a1020);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 10px 24px rgba(10,16,32,.35);border:1px solid var(--gold)}
+@media(max-width:900px){
+ .sidebar{transform:translateX(-105%);width:280px}.sidebar.open{transform:none}
+ .overlay.show{display:block;position:fixed;inset:0;background:rgba(5,8,20,.55);z-index:25;backdrop-filter:blur(2px)}
+ .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);padding:10px 14px;border-bottom:1px solid var(--line)}
+ .topbar b{font-size:14px;letter-spacing:.08em;color:#0a1020}.topbar button{border:0;background:#0a1020;color:#fff;border-radius:10px;width:40px;height:40px;font-size:18px}
+ .main{margin-left:0;padding:14px 12px 90px}.card{padding:14px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat-box{padding:13px}.stat-box p{font-size:17px}
+ input,select,textarea{font-size:16px}h2{font-size:18px}.grid{grid-template-columns:1fr 1fr}.calc-fab{bottom:14px;right:14px}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media print{.sidebar,.topbar,.overlay,.no-print,.calc-fab,.calc-pop{display:none!important}body{background:#fff}.main{margin:0;padding:0;max-width:none}.card{box-shadow:none;border:none;padding:0;overflow:visible}.btn{box-shadow:none}}
+</style>
+<script>
+function calcAll(){
+  let rows = document.querySelectorAll('.item-row'), grand = 0, totalKg = 0;
+  rows.forEach(row => {
+    let g = +row.querySelector('.g').value||0, t = +row.querySelector('.t').value||0;
+    let dv = +row.querySelector('.dv').value||0, dt = row.querySelector('.dt').value;
+    let r = +row.querySelector('.r').value||0, u = row.querySelector('.u').value;
+    let act = Math.max(0, g - t);
+    let net = Math.max(0, act - (dt==='PERCENT' ? act*dv/100 : dv));
+    let amt = Math.round(u==='KG' ? net*r : (u==='MANN_37' ? (net/37.324)*r : (net/40)*r));
+    row.querySelector('.row-net').innerText = net.toFixed(2) + " kg";
+    row.querySelector('.row-amt').innerText = "Rs. " + amt.toLocaleString();
+    grand += amt; totalKg += net;
+  });
+  let ex = +document.getElementById('ex').value||0;
+  document.getElementById('nw').innerText = totalKg.toFixed(2) + " KG (" + (totalKg/37.324).toFixed(3) + " Mann)";
+  document.getElementById('ta').innerText = "Rs. " + Math.round(grand + ex).toLocaleString();
+}
+function fillItem(sel){
+  let opt = sel.options[sel.selectedIndex], row = sel.closest('tr');
+  if(opt.dataset.godam) row.querySelector('.gd').value = opt.dataset.godam;
+  let isSale = (document.querySelector('select[name=type]')||{}).value==='SALE';
+  let rt = isSale ? opt.dataset.sell : opt.dataset.rate; if(rt) row.querySelector('.r').value = rt;
+  if(opt.dataset.unit) row.querySelector('.u').value = opt.dataset.unit;
+  calcAll();
+}
+function addRow(){
+  let tbody = document.getElementById('items-body'), clone = tbody.rows[0].cloneNode(true);
+  clone.querySelectorAll('input').forEach(i => i.value = i.classList.contains('t') || i.classList.contains('dv') ? '0' : '');
+  clone.querySelector('.row-net').innerText = '0 kg'; clone.querySelector('.row-amt').innerText = 'Rs. 0';
+  tbody.appendChild(clone);
+}
+function toggleV(){
+  let v=document.getElementById('vt').value;
+  document.getElementById('p_box').style.display=(v==='PARTY_IN'||v==='PARTY_OUT')?'block':'none';
+  document.getElementById('a_box').style.display=(v!=='GENERAL')?'block':'none';
+  document.getElementById('dr_box').style.display=v==='GENERAL'?'block':'none';
+  document.getElementById('cr_box').style.display=v==='GENERAL'?'block':'none';
+}
+function toggleNav(){ document.querySelector('.sidebar').classList.toggle('open'); document.querySelector('.overlay').classList.toggle('show'); }
+function refillRates(){ document.querySelectorAll('.item-row select[name="item_name[]"]').forEach(s=>{ if(s.value) fillItem(s); }); }
+document.addEventListener('DOMContentLoaded',()=>{ document.querySelectorAll('.sidebar a').forEach(a=>{ let p=a.getAttribute('href'); if(p===location.pathname || (p!=='/' && location.pathname.startsWith(p))) a.classList.add('active'); }); });
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){ navigator.serviceWorker.register('/sw.js').catch(()=>{}); }
+function toggleCalc(){ let c=document.getElementById('calcPop'); c.style.display=c.style.display==='block'?'none':'block'; }
+function cAdd(v){ document.getElementById('cDisp').value += v; }
+function cEq(){ let v=document.getElementById('cDisp').value; if(!/^[0-9+\-*\/(). ]+$/.test(v)){document.getElementById('cNote').innerText='Invalid';return;} try{ document.getElementById('cDisp').value = Function('"use strict";return ('+v+')')(); }catch(e){ document.getElementById('cNote').innerText='Invalid'; } }
+function toMann(){ let v=+document.getElementById('cDisp').value||0; document.getElementById('cNote').innerText = v + " KG = " + (v/37.324).toFixed(3) + " Mann"; }
+function toKg(){ let v=+document.getElementById('cDisp').value||0; document.getElementById('cNote').innerText = v + " Mann = " + (v*37.324).toFixed(2) + " KG"; }
+</script>
+</head>
+<body>
+
+{% if page=='login' %}
+<div class="login-wrap"><div class="login-card">
+  <div style="text-align:center;margin-bottom:20px"><div class="login-logo">🏭</div><h2 style="margin:0 0 4px">Scrap ERP Platinum</h2><small style="color:#64748b">Misri Shah Metal & Iron Market</small></div>
+  {% for m in get_flashed_messages() %}<div style="background:#ffe3e4;color:#a1262b;padding:10px 12px;margin-bottom:12px;border-radius:10px;font-size:12.5px;font-weight:700">{{m}}</div>{% endfor %}
+  <form method="POST"><div style="margin-bottom:12px"><label>Username</label><input name="username" autocomplete="username" required autofocus></div>
+  <div style="margin-bottom:18px"><label>Password</label><input type="password" name="password" autocomplete="current-password" required></div>
+  <button class="btn" style="width:100%;padding:13px">🔐 Secure Login</button></form>
+</div></div>
+{% else %}
+<div class="topbar no-print"><button onclick="toggleNav()" aria-label="Menu">☰</button><b>SCRAP ERP PLATINUM</b></div>
+<div class="overlay no-print" onclick="toggleNav()"></div>
+<div class="sidebar no-print">
+  <div class="brand"><h3>SCRAP ERP PLATINUM</h3><span>{{session['role']}} PANEL</span></div>
+  {% if session['role']=='ADMIN' %}<a href="/">📊 Executive Dashboard</a>{% endif %}
+  <a href="/gatepass">🚛 Gate Pass (1st Weight)</a>
+  <a href="/billing">🧾 Multi-Item Billing</a>
+  {% if session['role']=='ADMIN' %}
+  <a href="/inventory">📦 Inventory & Godams</a>
+  <a href="/parties">👥 Parties (360° History)</a>
+  <a href="/voucher">📒 Munshi Bookkeeping</a>
+  <a href="/sauda_cheques">🤝 Sauda & Cheques</a>
+  <a href="/cash_bank">🏦 Cash & Bank Ledgers</a>
+  <a href="/accounts">🗂️ Manage Ledgers (COA)</a>
+  <a href="/trial_balance">⚖️ Trial Balance</a>
+  <a href="/reports">📑 SOCI & SOFP (Reports)</a>
+  <a href="/settings">⚙️ Logo, Gmail & Settings</a>
+  {% endif %}
+  {% if session['role']=='ADMIN' %}<a href="/backup" style="color:#fbbf24">💾 Instant Backup</a>{% endif %}
+  <a href="/logout" style="color:#f87171">🚪 Logout (Auto-Save)</a>
+</div>
+
+<div class="calc-fab no-print" onclick="toggleCalc()">🧮 Calculator</div>
+<div class="calc-pop no-print" id="calcPop">
+  <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Misri Shah Calculator</b><span onclick="toggleCalc()" style="cursor:pointer">✖</span></div>
+  <input id="cDisp" style="background:#1e293b;color:#38bdf8;font-size:18px;font-weight:bold;text-align:right;border:1px solid #334155">
+  <div id="cNote" style="font-size:11px;color:#10b981;margin:4px 0;min-height:15px"></div>
+  <div style="display:flex;gap:5px;margin-bottom:6px">
+    <button onclick="toMann()" style="flex:1;padding:5px;background:#2563eb;color:#fff;border:none;border-radius:5px;font-size:11px;cursor:pointer">KG → Mann (37.324)</button>
+    <button onclick="toKg()" style="flex:1;padding:5px;background:#10b981;color:#fff;border:none;border-radius:5px;font-size:11px;cursor:pointer">Mann → KG</button>
+  </div>
+  <div class="calc-grid">
+    <button onclick="cAdd('7')">7</button><button onclick="cAdd('8')">8</button><button onclick="cAdd('9')">9</button><button onclick="cAdd('/')" style="background:#334155">÷</button>
+    <button onclick="cAdd('4')">4</button><button onclick="cAdd('5')">5</button><button onclick="cAdd('6')">6</button><button onclick="cAdd('*')" style="background:#334155">×</button>
+    <button onclick="cAdd('1')">1</button><button onclick="cAdd('2')">2</button><button onclick="cAdd('3')">3</button><button onclick="cAdd('-')" style="background:#334155">-</button>
+    <button onclick="document.getElementById('cDisp').value='';document.getElementById('cNote').innerText=''" style="background:#ef4444">C</button><button onclick="cAdd('0')">0</button><button onclick="cEq()" style="background:#10b981">=</button><button onclick="cAdd('+')" style="background:#334155">+</button>
+  </div>
+</div>
+
+<div class="main">
+{% for m in get_flashed_messages() %}<div class="alert no-print">{{m}}</div>{% endfor %}
+{% if page=='dashboard' %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+  <h2 style="margin:0">Executive Business Dashboard</h2>
+  <span class="badge b-green">📱 Mobile Wi-Fi Link: http://{{lan_ip}}:5000</span>
+</div>
+<div class="stats">
+  <div class="stat-box" style="border-color:var(--green)"><h4>Cash in Hand</h4><p style="color:var(--green)">Rs. {{"{:,.0f}".format(cash_bal)}}</p></div>
+  <div class="stat-box"><h4>Bank Balance</h4><p style="color:var(--primary)">Rs. {{"{:,.0f}".format(bank_bal)}}</p></div>
+  <div class="stat-box" style="border-color:#8b5cf6"><h4>Godam Stock Value</h4><p style="color:#7c3aed">Rs. {{"{:,.0f}".format(stock_val)}}</p></div>
+  <div class="stat-box" style="border-color:#0d9488"><h4>Receivables (Lene)</h4><p>Rs. {{"{:,.0f}".format(receivable)}}</p></div>
+  <div class="stat-box" style="border-color:var(--red)"><h4>Payables (Dene)</h4><p style="color:var(--red)">Rs. {{"{:,.0f}".format(payable)}}</p></div>
+</div>
+<div class="grid">
+  <div class="card"><h3 style="margin-top:0">Sale vs Purchase Overview</h3>
+    {% set mx = [tot_pur, tot_sal, stock_val]|max %}
+    <div class="bars">
+    {% for lbl, v, col in [('Purchases', tot_pur, '#e5484d'), ('Sales', tot_sal, '#0f9d6b'), ('Closing Stock', stock_val, '#6366f1')] %}
+      <div class="row"><span class="lbl">{{lbl}}</span><div class="track"><div class="fill" style="width:{{ (v/mx*100)|round(1) if mx>0 else 0 }}%;background:{{col}}"></div></div><span class="val">{{"{:,.0f}".format(v)}}</span></div>
+    {% endfor %}</div></div>
+  <div class="card"><h3 style="margin-top:0">Yard & Cheque Alerts</h3>
+    <p>🚛 <b>Yard Mein Khari Gaariyan:</b> <span class="badge b-amber">{{pending_gp}}</span> <a href="/gatepass">Dekhein →</a></p>
+    <p>💳 <b>Pending Cheques (PDC):</b> <span class="badge b-red">{{pending_chq}}</span> <a href="/sauda_cheques">Dekhein →</a></p>
+    <hr style="border:0;border-top:1px solid #e2e8f0"><h4>Godam Stock Summary</h4>
+    {% for s in stock_list %}<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span>{{s['item']}} <small style="color:#64748b">({{s['godam']}})</small></span><b>{{"%.1f"|format(s['net_kg'])}} KG ({{"%.2f"|format(s['net_kg']/37.324)}} Mann)</b></div>{% endfor %}
+  </div>
+</div>
+
+
+{% elif page=='inventory' %}
+<div class="card"><h2>➕ Add New Scrap Item & Specify Godam</h2>
+<form method="POST" class="grid"><input type="hidden" name="action" value="add">
+  <div><label>Item / Metal Name</label><input name="name" required placeholder="e.g. No.1 Copper Wire"></div>
+  <div><label>Kis Godam Mein Jayega?</label><input name="godam" list="glist" required placeholder="e.g. Iron Yard / Non-Ferrous"></div>
+  <div><label>Buying Rate</label><input type="number" step="0.01" name="buy_rate" value="0"></div>
+  <div><label>Selling Rate</label><input type="number" step="0.01" name="sell_rate" value="0"></div>
+  <div><label>Unit</label><select name="unit"><option value="MANN_37">Mann (37.324 KG)</option><option value="KG">Per KG</option></select></div>
+  <div style="display:flex;align-items:flex-end"><button class="btn green">➕ Add Item</button></div>
+</form><datalist id="glist"><option value="Iron Yard (Godam 1)"><option value="Non-Ferrous Store"><option value="Main Factory Godam"></datalist></div>
+<div class="card"><h3>Inventory Master & Godam Stock (Edit Name / Godam / Rate)</h3>
+<table><tr><th>Item Name (Editable)</th><th>Godam / Store</th><th>Buy Rate</th><th>Sell Rate</th><th>Unit</th><th>Stock KG</th><th>Stock Mann</th><th>Value</th><th>Update</th></tr>
+{% for s in stock_list %}<tr><form method="POST"><input type="hidden" name="action" value="edit"><input type="hidden" name="id" value="{{s['id']}}"><input type="hidden" name="old_name" value="{{s['item']}}">
+  <td><input name="name" value="{{s['item']}}" required></td><td><input name="godam" value="{{s['godam']}}" required></td>
+  <td><input type="number" step="0.01" name="buy_rate" value="{{s['buy_rate']}}" style="width:80px"></td><td><input type="number" step="0.01" name="sell_rate" value="{{s['sell_rate']}}" style="width:80px"></td>
+  <td><select name="unit"><option value="MANN_37" {% if s['unit']=='MANN_37' %}selected{% endif %}>Mann 37.324</option><option value="KG" {% if s['unit']=='KG' %}selected{% endif %}>KG</option></select></td>
+  <td><b>{{"%.1f"|format(s['net_kg'])}}</b></td><td><b>{{"%.2f"|format(s['net_kg']/37.324)}}</b></td><td>Rs. {{"{:,.0f}".format(s['value'])}}</td>
+  <td><button class="btn" style="padding:5px 10px">💾 Save</button></td></form></tr>{% endfor %}</table></div>
+
+{% elif page=='gatepass' %}
+<div class="card"><h2>🚛 Step 1: Gate Pass (Bhari Gaari Ka Pehla Wazan)</h2>
+<form method="POST" class="grid">
+  <div><label>Type</label><select name="type"><option value="PURCHASE">PURCHASE (Maal Aaya)</option><option value="SALE">SALE (Maal Gaya)</option></select></div>
+  <div><label>Party Name</label><input name="party_name" list="pl" required><datalist id="pl">{% for p in parties %}<option value="{{p['name']}}">{% endfor %}</datalist></div>
+  <div><label>Gaari No</label><input name="vehicle_no" required placeholder="LEA-9988"></div>
+  <div><label>Item</label><select name="item_name">{% for i in items %}<option value="{{i['name']}}">{{i['name']}}</option>{% endfor %}</select></div>
+  <div><label>1st Weight (Gross KG)</label><input type="number" step="0.01" name="gross_wt" required></div>
+  <div style="display:flex;align-items:flex-end"><button class="btn amber">🎫 Gate Pass Banayein</button></div>
+</form></div>
+<div class="card"><h3>Yard Mein Khari Gaariyan (2nd Weight Ke Liye Click Karein)</h3>
+<table><tr><th>Slip#</th><th>Time</th><th>Type</th><th>Party</th><th>Gaari No</th><th>Item</th><th>1st Weight</th><th>Action</th></tr>
+{% for g in pending %}<tr><td><b>{{g['slip_no']}}</b></td><td>{{g['date']}}</td><td><span class="badge b-amber">{{g['type']}}</span></td><td>{{g['party_name']}}</td><td><b>{{g['vehicle_no']}}</b></td><td>{{g['item_name']}}</td><td><b>{{g['gross_wt']}} KG</b></td><td><a href="/billing?gp_id={{g['id']}}" class="btn green">⚖️ 2nd Weight & Bill →</a></td></tr>{% endfor %}</table></div>
+
+{% elif page=='billing' %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="margin:0">🧾 Multi-Item Kanta Billing (1 Mann = 37.324 KG)</h2>
+    <button type="button" onclick="let b=document.getElementById('qItemBox');b.style.display=b.style.display==='none'?'block':'none'" class="btn amber">➕ Quick Add New Item</button>
+  </div>
+  <div id="qItemBox" style="display:none;background:#fffbeb;border:1px solid #f59e0b;padding:12px;border-radius:8px;margin-top:10px">
+    <form method="POST" class="grid" style="margin:0"><input type="hidden" name="quick_item" value="1">
+      <div><label>Naya Item Name</label><input name="q_name" required placeholder="e.g. Heavy Casting"></div>
+      <div><label>Kis Godam Mein Jayega?</label><input name="q_godam" required value="Iron Yard (Godam 1)"></div>
+      <div><label>Rate</label><input type="number" name="q_rate" value="0"></div>
+      <div><label>Unit</label><select name="q_unit"><option value="MANN_37">Mann 37.324</option><option value="KG">KG</option></select></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn green">Save Item</button></div>
+    </form>
+  </div>
+<form method="POST" style="margin-top:12px">
+{% if gp_data %}<input type="hidden" name="gp_id" value="{{gp_data['id']}}"><div class="alert">Gate Pass #{{gp_data['slip_no']}} Load Ho Gaya! Ab Tare Weight dalein.</div>{% endif %}
+<div class="grid">
+  <div><label>Bill Type</label><select name="type" onchange="refillRates()"><option value="PURCHASE" {% if gp_data and gp_data['type']=='PURCHASE' %}selected{% endif %}>PURCHASE (Kharidari)</option><option value="SALE" {% if gp_data and gp_data['type']=='SALE' %}selected{% endif %}>SALE (Farokht)</option></select></div>
+  <div><label>Party Name</label><input name="party_name" list="pl" value="{{gp_data['party_name'] if gp_data else ''}}" required><datalist id="pl">{% for p in parties %}<option value="{{p['name']}}">{% endfor %}</datalist></div>
+  <div><label>Vehicle No</label><input name="vehicle_no" value="{{gp_data['vehicle_no'] if gp_data else ''}}"></div>
+  <div><label>Bill Date (purani tarikh bhi chalegi)</label><input type="date" name="bill_date" value="{{today}}" max="{{today}}"></div>
+</div>
+
+<table><tr><th>Item / Metal</th><th>Godam</th><th>Gross KG</th><th>Tare KG</th><th>Kaat</th><th>Type</th><th>Rate</th><th>Unit</th><th>Net</th><th>Amount</th></tr>
+  <tbody id="items-body"><tr class="item-row">
+    <td><select name="item_name[]" onchange="fillItem(this)" required><option value="">-- Select Item --</option>{% for it in inv_items %}<option value="{{it['name']}}" data-godam="{{it['godam']}}" data-rate="{{it['buy_rate']}}" data-sell="{{it['sell_rate']}}" data-unit="{{it['unit']}}" {% if gp_data and gp_data['item_name']==it['name'] %}selected{% endif %}>{{it['name']}}</option>{% endfor %}</select></td>
+    <td><input class="gd" name="godam[]" value="{{inv_items[0]['godam'] if inv_items else 'Main Godam'}}" readonly style="background:#f8fafc;width:110px"></td>
+    <td><input type="number" step="0.01" class="g" name="gross_wt[]" value="{{gp_data['gross_wt'] if gp_data else ''}}" oninput="calcAll()" required></td>
+    <td><input type="number" step="0.01" class="t" name="tare_wt[]" value="0" oninput="calcAll()"></td>
+    <td><input type="number" step="0.01" class="dv" name="ded_val[]" value="0" oninput="calcAll()" style="width:65px"></td>
+    <td><select class="dt" name="ded_type[]" onchange="calcAll()"><option value="KG">KG</option><option value="PERCENT">%</option></select></td>
+    <td><input type="number" step="0.01" class="r" name="rate[]" oninput="calcAll()" required></td>
+    <td><select class="u" name="rate_unit[]" onchange="calcAll()"><option value="MANN_37">Mann 37.324</option><option value="KG">KG</option><option value="MANN_40">Mann 40</option></select></td>
+    <td class="row-net">0 kg</td><td class="row-amt">Rs. 0</td>
+  </tr></tbody>
+</table>
+<button type="button" onclick="addRow()" class="btn dark" style="margin-top:8px">➕ Add Another Item Row</button>
+<div class="grid" style="margin-top:12px">
+  <div><label>Mazdoori / Kanta (+/- Rs)</label><input type="number" id="ex" name="extra_charges" value="0" oninput="calcAll()"></div>
+  <div><label>Cash / Bank Paid or Recv</label><input type="number" name="paid_amount" value="0"></div>
+  <div><label>Payment Account</label><select name="pay_mode">{% for a in pay_accs %}<option value="{{a['name']}}">{{a['name']}}</option>{% endfor %}</select></div>
+</div>
+<div style="background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin:10px 0"><b>Total Net Wazan:</b> <span id="nw" style="color:var(--primary);font-size:15px">0 KG</span> | <b>Grand Total:</b> <span id="ta" style="color:var(--green);font-size:18px">Rs. 0</span></div>
+<button class="btn green">💾 Save Bill & Generate Tycoon Invoice</button>
+</form></div>
+
+<div class="card"><h3>Purane Bills (Search & Filter)</h3>
+  <form method="GET" class="grid"><div><input name="q" value="{{q}}" placeholder="Party, Bill#, Gaari..."></div><div><input type="date" name="d1" value="{{d1}}"></div><div><input type="date" name="d2" value="{{d2}}"></div><div><button class="btn">🔍 Filter</button> <a href="/billing" class="btn dark">Reset</a></div></form>
+  <table><tr><th>Bill#</th><th>Date</th><th>Type</th><th>Party</th><th>Vehicle</th><th>Total</th><th>Action</th></tr>
+  {% for b in bills %}<tr><td><b>{{b['bill_no']}}</b></td><td>{{b['date']}}</td><td><span class="badge {{'b-green' if b['type']=='SALE' else 'b-amber'}}">{{b['type']}}</span></td><td>{{b['party_name']}}</td><td>{{b['vehicle_no'] or '-'}}</td><td><b>Rs. {{"{:,.0f}".format(b['total_amount'])}}</b></td><td><a href="/print/{{b['id']}}" class="btn" style="padding:4px 9px">Tycoon Print / WA</a> {% if b['status']=='CANCELLED' %}<span class="badge b-red">CANCELLED</span>{% elif session['role']=='ADMIN' %}<a href="/delete_bill/{{b['id']}}" onclick="return confirm('Bill cancel karein? Ledger mein reversal entries post hongi (record delete nahi hoga).')" class="btn red" style="padding:4px 9px">Cancel / Reverse</a>{% endif %}</td></tr>{% endfor %}</table></div>
+
+{% elif page=='print_bill' %}
+<div class="no-print" style="margin-bottom:12px;display:flex;gap:10px">
+  <button onclick="window.print()" class="btn green">🖨️ Print Tycoon Invoice (Half-A4)</button>
+  <a target="_blank" href="https://wa.me{{party['phone'] if party and party['phone'] else ''}}?text={{('*' + settings['shop_name'] + '*%0AInvoice: ' + bill['bill_no'] + '%0AParty: ' + bill['party_name'] + '%0AVehicle: ' + (bill['vehicle_no'] or '-') + '%0ATotal: Rs. ' + ('{:,.0f}'.format(bill['total_amount'])) + '%0APaid/Recv: Rs. ' + ('{:,.0f}'.format(bill['paid_amount'])) + '%0ABalance: Rs. ' + ('{:,.0f}'.format(bill['total_amount']-bill['paid_amount'])))}}" class="btn" style="background:#16a34a">📲 Share on WhatsApp</a>
+  <a href="/billing" class="btn dark">⬅️ Wapis</a>
+</div>
+<div class="tycoon-box">
+  <div class="watermark">{{settings['shop_name']}}</div>
+  {% if settings['print_header']==1 %}
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f172a;padding-bottom:10px;margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:12px">
+      {% if has_logo %}<img src="/static/logo.png" style="height:62px;width:auto;border-radius:6px">{% endif %}
+      <div><h2 style="margin:0;font-size:21px;color:#0f172a;letter-spacing:0.5px">{{settings['shop_name']}}</h2><div style="font-size:12px;color:#475569">{{settings['address']}}</div><div style="font-size:12px;color:#0f172a;font-weight:700">📞 {{settings['phone']}} &nbsp;|&nbsp; ✉️ {{settings['gmail']}}</div></div>
+    </div>
+    <img src="https://qrserver.com{{bill['bill_no']}}|{{bill['party_name']}}|Rs.{{bill['total_amount']}}" style="border:1px solid #cbd5e1;padding:2px">
+  </div>
+  {% else %}<div style="height:95px"></div>{% endif %}
+
+  <div style="display:flex;justify-content:space-between;background:#f8fafc;padding:10px;border-radius:6px;border:1px solid #cbd5e1;font-size:12.5px;margin-bottom:10px">
+    <div><b>INVOICE NO:</b> {{bill['bill_no']}} <span class="badge b-amber">{{bill['type']}}</span><br><b>PARTY / CLIENT:</b> {{bill['party_name']}}</div>
+    <div style="text-align:right"><b>DATE & TIME:</b> {{bill['date']}}<br><b>VEHICLE NO:</b> {{bill['vehicle_no'] or 'N/A'}}</div>
+  </div>
+  <table><tr style="background:#0f172a;color:#fff"><th style="color:#fff">Item / Metal</th><th style="color:#fff">Godam</th><th style="color:#fff">Gross</th><th style="color:#fff">Tare</th><th style="color:#fff">Kaat</th><th style="color:#fff">Net Wazan</th><th style="color:#fff">Rate</th><th style="color:#fff">Amount</th></tr>
+  {% for it in items %}<tr><td><b>{{it['item_name']}}</b></td><td>{{it['godam']}}</td><td>{{it['gross_wt']}}</td><td>{{it['tare_wt']}}</td><td>{{it['ded_val']}} {{it['ded_type']}}</td><td><b>{{"%.2f"|format(it['net_wt_kg'])}} KG</b><br><small>({{"%.3f"|format(it['net_wt_kg']/37.324)}} Mann)</small></td><td>{{it['rate']}} ({{it['rate_unit']}})</td><td><b>Rs. {{"{:,.0f}".format(it['amount'])}}</b></td></tr>{% endfor %}</table>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:12px;font-size:12.5px">
+    <div style="max-width:58%">
+      <div style="background:#f1f5f9;padding:7px 10px;border-radius:5px;font-weight:700;margin-bottom:8px">In Words: {{num_to_words(bill['total_amount'])}}</div>
+      {% if bill['total_amount'] - bill['paid_amount'] <= 0 %}<span class="stamp" style="color:#16a34a;border-color:#16a34a">✔ PAID IN FULL</span>{% else %}<span class="stamp" style="color:#dc2626;border-color:#dc2626">⏳ BALANCE DUE</span>{% endif %}
+    </div>
+    <div style="text-align:right;min-width:220px">
+      <div>Mazdoori / Extra: <b>Rs. {{"{:,.0f}".format(bill['extra_charges'])}}</b></div>
+      <div style="font-size:15px;margin:4px 0;border-top:1px solid #000;border-bottom:1px solid #000;padding:4px 0">GRAND TOTAL: <b>Rs. {{"{:,.0f}".format(bill['total_amount'])}}</b></div>
+      <div>Paid/Recv ({{bill['pay_mode']}}): <b>Rs. {{"{:,.0f}".format(bill['paid_amount'])}}</b></div>
+      <div style="color:#dc2626;font-weight:800">Balance Due: Rs. {{"{:,.0f}".format(bill['total_amount']-bill['paid_amount'])}}</div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:28px;font-size:11.5px;text-align:center">
+    <div>_______________________<br>Prepared By (Kanta)</div><div>_______________________<br>Party / Driver Sign</div><div>_______________________<br>Authorized Signatory</div>
+  </div>
+</div>
+
+{% elif page=='print_voucher' %}
+<div class="no-print" style="margin-bottom:12px"><button onclick="window.print()" class="btn green">🖨️ Print Official Receipt</button> <a href="/voucher" class="btn dark">⬅️ Wapis</a></div>
+<div class="tycoon-box">
+  <div class="watermark">{{settings['shop_name']}}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f172a;padding-bottom:8px;margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:12px">{% if has_logo %}<img src="/static/logo.png" style="height:55px">{% endif %}<div><h2 style="margin:0">{{settings['shop_name']}}</h2><small>{{settings['address']}} | 📞 {{settings['phone']}} | ✉️ {{settings['gmail']}}</small></div></div>
+    <span class="stamp" style="color:#2563eb;border-color:#2563eb">{{entry['voucher_type']}} VOUCHER</span>
+  </div>
+  <p><b>Voucher Ref#:</b> {{entry['ref_no']}} &nbsp;|&nbsp; <b>Date:</b> {{entry['date']}} &nbsp;|&nbsp; <b>Mode:</b> {{entry['pay_method']}}</p>
+  <p><b>Party Name:</b> {{entry['party_name']}} &nbsp;|&nbsp; <b>Tafseel:</b> {{entry['description']}}</p>
+  <div style="background:#f8fafc;border:1px solid #0f172a;padding:12px;margin:10px 0">
+    <div style="font-size:17px;font-weight:800">Amount: Rs. {{"{:,.0f}".format(entry['debit'] or entry['credit'])}}</div>
+    <div style="font-size:12px;font-weight:700;color:#475569">{{num_to_words(entry['debit'] or entry['credit'])}}</div>
+    <div style="margin-top:6px;font-weight:700;color:#0f172a">Current Party Closing Balance: Rs. {{"{:,.0f}".format(party_bal|abs)}} ({{"Lene Hain" if party_bal>0 else ("Dene Hain" if party_bal<0 else "Clear")}})</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:28px;font-size:11.5px;text-align:center"><div>_______________________<br>Cashier / Munshi</div><div>_______________________<br>Receiver / Party Sign</div><div>_______________________<br>Proprietor Sign</div></div>
+</div>
+
+{% elif page=='parties' %}
+<div class="card"><h2>Nayi Party / Client Add Karein</h2><form method="POST" class="grid">
+  <div><label>Party Name</label><input name="name" required></div><div><label>WhatsApp Phone (92300...)</label><input name="phone" placeholder="923001234567"></div><div><label>Address</label><input name="address"></div>
+  <div><label>Opening Balance</label><input type="number" name="opening_bal" value="0"></div><div><label>Balance Type</label><select name="ob_type"><option value="RECEIVABLE">Lene Hain (Receivable)</option><option value="PAYABLE">Dene Hain (Payable)</option></select></div>
+  <div style="display:flex;align-items:flex-end"><button class="btn green">Save Party</button></div></form></div>
+<div class="card"><h2>Tamam Parties (360° Complete History Ke Liye Click Karein)</h2><table><tr><th>Party Name</th><th>Phone</th><th>Net Balance</th><th>Status</th><th>Full History</th></tr>
+{% for p in parties %}<tr><td><b>{{p['name']}}</b></td><td>{{p['phone'] or '-'}}</td><td><b>Rs. {{"{:,.0f}".format(p['balance']|abs)}}</b></td><td>{% if p['balance']>0 %}<span class="badge b-green">Lene Hain</span>{% elif p['balance']<0 %}<span class="badge b-red">Dene Hain</span>{% else %}Clear{% endif %}</td><td><a href="/party/{{p['name']|urlencode}}" class="btn" style="padding:4px 10px">📒 Complete History & Ledger</a></td></tr>{% endfor %}</table></div>
+
+{% elif page=='party_ledger' %}
+<div class="no-print" style="margin-bottom:10px;display:flex;gap:10px"><button onclick="window.print()" class="btn green">🖨️ Print Complete Statement</button> <a href="/parties" class="btn dark">⬅️ Wapis</a></div>
+<div class="card">
+  <h2>360° Party Statement & Payment History: {{party['name']}}</h2>
+  <p>Phone: <b>{{party['phone'] or '-'}}</b> | Opening Balance: <b>Rs. {{"{:,.0f}".format(party['opening_bal'])}}</b> | Current Closing Balance: <b style="color:var(--primary)">Rs. {{"{:,.0f}".format(cur_bal|abs)}} ({{"Lene Hain" if cur_bal>0 else ("Dene Hain" if cur_bal<0 else "Clear")}})</b></p>
+  <h3>1. Complete Ledger & Payment Mode Breakdown (Paise Kaise Gaye / Aaye)</h3>
+  <table><tr><th>Date</th><th>Ref#</th><th>Type</th><th>Payment Mode</th><th>Tafseel</th><th>Debit (Lene)</th><th>Credit (Dene)</th><th>Running Balance</th></tr>
+  {% set ns = namespace(bal=party['opening_bal']) %}{% for e in entries %}{% set ns.bal = ns.bal + e['debit'] - e['credit'] %}
+  <tr><td>{{e['date']}}</td><td><b>{{e['ref_no']}}</b></td><td><span class="badge b-amber">{{e['voucher_type']}}</span></td><td><b>{{e['pay_method']}}</b></td><td>{{e['description']}}</td><td>{{"{:,.0f}".format(e['debit'])}}</td><td>{{"{:,.0f}".format(e['credit'])}}</td><td><b>Rs. {{"{:,.0f}".format(ns.bal)}}</b></td></tr>{% endfor %}</table>
+  <h3 style="margin-top:22px">2. Tamam Bills & Items Ki Mukammal Tafseel</h3>
+  {% for bd in bill_details %}
+  <div style="border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-bottom:10px;background:#f8fafc">
+    <b>Bill #{{bd['bill']['bill_no']}}</b> ({{bd['bill']['type']}}) {% if bd['bill']['status']=='CANCELLED' %}<span class="badge b-red">CANCELLED</span>{% endif %} | Date: {{bd['bill']['date']}} | Gaari: {{bd['bill']['vehicle_no'] or '-'}} | Total: <b>Rs. {{"{:,.0f}".format(bd['bill']['total_amount'])}}</b> | Paid via {{bd['bill']['pay_mode']}}: <b>Rs. {{"{:,.0f}".format(bd['bill']['paid_amount'])}}</b>
+    <table style="margin-top:5px;background:#fff"><tr><th>Item</th><th>Godam</th><th>Net KG</th><th>Mann (37.324)</th><th>Rate</th><th>Amount</th></tr>
+    {% for it in bd['items'] %}<tr><td>{{it['item_name']}}</td><td>{{it['godam']}}</td><td>{{"%.2f"|format(it['net_wt_kg'])}}</td><td>{{"%.3f"|format(it['net_wt_kg']/37.324)}}</td><td>{{it['rate']}} ({{it['rate_unit']}})</td><td>Rs. {{"{:,.0f}".format(it['amount'])}}</td></tr>{% endfor %}</table>
+  </div>{% endfor %}
+</div>
+
+{% elif page=='voucher' %}
+<div class="card"><h2>📒 Munshi Easy Double-Entry Bookkeeping & Capital Setup</h2>
+<form method="POST"><div class="grid">
+  <div><label>Entry Type (Kya Karna Hai?)</label><select name="v_type" id="vt" onchange="toggleV()"><option value="PARTY_IN">1. Party Se Wasooli (Receipt)</option><option value="PARTY_OUT">2. Party Ko Adaigi (Payment)</option><option value="CAPITAL">3. Owner Capital Add Karein (Sarmaya)</option><option value="GENERAL">4. Kharcha / Bank Transfer (JV)</option></select></div>
+  <div id="p_box"><label>Party Name</label><select name="party_name">{% for p in parties %}<option value="{{p['name']}}">{{p['name']}}</option>{% endfor %}</select></div>
+  <div id="a_box"><label>Cash / Bank Account</label><select name="account_name">{% for a in accs %}<option value="{{a['name']}}">{{a['name']}}</option>{% endfor %}</select></div>
+  <div id="dr_box" style="display:none"><label>Debit Account (Kharcha / Kis Mein Aaya)</label><select name="dr_account">{% for a in accs %}<option value="{{a['name']}}">{{a['name']}}</option>{% endfor %}</select></div>
+  <div id="cr_box" style="display:none"><label>Credit Account (Kis Se Gaya)</label><select name="cr_account">{% for a in accs %}<option value="{{a['name']}}">{{a['name']}}</option>{% endfor %}</select></div>
+  <div><label>Payment Mode</label><select name="pay_method"><option value="Cash">Cash</option><option value="Online Bank Transfer">Online Bank Transfer</option><option value="Cheque">Cheque</option><option value="JazzCash / EasyPaisa">JazzCash / EasyPaisa</option></select></div>
+  <div><label>Date</label><input type="date" name="v_date" value="{{today}}" max="{{today}}"></div><div><label>Raqam (Amount)</label><input type="number" step="0.01" min="0.01" name="amount" required></div><div><label>Tafseel / Cheque No</label><input name="description" required></div>
+</div><button class="btn green">💾 Post Entry & Print Receipt</button></form></div>
+<div class="card"><h3>Roznamcha / General Journal</h3><table><tr><th>Date</th><th>Ref#</th><th>Mode</th><th>Account</th><th>Party</th><th>Tafseel</th><th>Debit</th><th>Credit</th></tr>
+{% for e in entries %}<tr><td>{{e['date']}}</td><td>{{e['ref_no']}}</td><td>{{e['pay_method']}}</td><td>{{e['account_name']}}</td><td>{{e['party_name']}}</td><td>{{e['description']}}</td><td>{{"{:,.0f}".format(e['debit'])}}</td><td>{{"{:,.0f}".format(e['credit'])}}</td></tr>{% endfor %}</table></div>
+
+{% elif page=='sauda_cheques' %}
+<div class="card"><h2>🤝 Sauda / Advance Booking Register</h2><form method="POST" class="grid"><input type="hidden" name="action" value="sauda">
+  <div><label>Type</label><select name="type"><option value="PURCHASE">Kharid Sauda</option><option value="SALE">Farokht Sauda</option></select></div>
+  <div><label>Party</label><input name="party_name" list="pl" required><datalist id="pl">{% for p in parties %}<option value="{{p['name']}}">{% endfor %}</datalist></div>
+  <div><label>Item</label><input name="item_name" required></div><div><label>Kul Mann</label><input type="number" step="0.1" name="total_mann" required></div><div><label>Rate</label><input type="number" name="rate" required></div>
+  <div style="display:flex;align-items:flex-end"><button class="btn">Save Sauda</button></div></form>
+<table><tr><th>Date</th><th>Type</th><th>Party</th><th>Item</th><th>Kul Mann</th><th>Delivered</th><th>Baqi</th><th>Rate</th><th>Add Delivery</th></tr>
+{% for s in saudas %}<tr><td>{{s['date']}}</td><td>{{s['type']}}</td><td><b>{{s['party_name']}}</b></td><td>{{s['item_name']}}</td><td>{{s['total_mann']}}</td><td>{{s['delivered_mann']}}</td><td><b>{{s['total_mann']-s['delivered_mann']}}</b></td><td>Rs. {{s['rate']}}</td>
+<td><form method="POST" style="display:flex;gap:4px"><input type="hidden" name="action" value="update_sauda"><input type="hidden" name="sid" value="{{s['id']}}"><input type="number" step="0.1" name="add_mann" style="width:65px" required><button class="btn green" style="padding:4px 8px">+</button></form></td></tr>{% endfor %}</table></div>
+<div class="card"><h2>💳 Cheque / PDC Tracker</h2><form method="POST" class="grid"><input type="hidden" name="action" value="cheque">
+  <div><label>Type</label><select name="type"><option value="RECEIVED">Cheque Mila</option><option value="ISSUED">Cheque Diya</option></select></div>
+  <div><label>Party</label><input name="party_name" list="pl" required></div><div><label>Bank</label><input name="bank_name" required></div><div><label>Cheque#</label><input name="cheque_no" required></div>
+  <div><label>Clearance Date</label><input type="date" name="due_date" required></div><div><label>Amount</label><input type="number" name="amount" required></div>
+  <div style="display:flex;align-items:flex-end"><button class="btn green">Save Cheque</button></div></form>
+<table><tr><th>Due Date</th><th>Type</th><th>Party</th><th>Bank</th><th>Cheque#</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+{% for ch in cheques %}<tr><td><b>{{ch['due_date']}}</b></td><td>{{ch['type']}}</td><td>{{ch['party_name']}}</td><td>{{ch['bank_name']}}</td><td>{{ch['cheque_no']}}</td><td><b>Rs. {{"{:,.0f}".format(ch['amount'])}}</b></td><td><span class="badge {{'b-green' if ch['status']=='CLEARED' else 'b-red'}}">{{ch['status']}}</span></td><td>{% if ch['status']=='PENDING' %}<a href="/sauda_cheques?clear_post_id={{ch['id']}}" onclick="return confirm('Cleared mark hoga AUR bank/party ledger mein entry post hogi. Agar ye cheque pehle Munshi voucher mein enter ho chuka hai to doosra button use karein.')" class="btn green" style="padding:4px 8px">Cleared + Post</a> <a href="/sauda_cheques?clear_id={{ch['id']}}" class="btn dark" style="padding:4px 8px">Sirf Register</a>{% endif %}</td></tr>{% endfor %}</table></div>
+
+{% elif page=='cash_bank' %}
+<div class="card"><h2>💵 Cash Book (Rs. {{"{:,.0f}".format(cash_bal)}})</h2><table><tr><th>Date</th><th>Ref#</th><th>Mode</th><th>Tafseel</th><th>IN</th><th>OUT</th></tr>
+{% for e in cash_entries %}<tr><td>{{e['date']}}</td><td>{{e['ref_no']}}</td><td>{{e['pay_method']}}</td><td>{{e['description']}}</td><td style="color:var(--green)">{{"{:,.0f}".format(e['debit'])}}</td><td style="color:var(--red)">{{"{:,.0f}".format(e['credit'])}}</td></tr>{% endfor %}</table></div>
+{% for b in bank_data %}<div class="card"><h2>🏦 {{b['name']}} (Rs. {{"{:,.0f}".format(b['balance'])}})</h2><table><tr><th>Date</th><th>Ref#</th><th>Mode</th><th>Tafseel</th><th>Deposit</th><th>Withdraw</th></tr>
+{% for e in b['entries'] %}<tr><td>{{e['date']}}</td><td>{{e['ref_no']}}</td><td>{{e['pay_method']}}</td><td>{{e['description']}}</td><td style="color:var(--green)">{{"{:,.0f}".format(e['debit'])}}</td><td style="color:var(--red)">{{"{:,.0f}".format(e['credit'])}}</td></tr>{% endfor %}</table></div>{% endfor %}
+
+{% elif page=='accounts' %}
+<div class="card"><h2>Add New Ledger Account</h2><form method="POST" class="grid">
+  <div><label>Name</label><input name="name" required></div>
+  <div><label>Category</label><select name="category"><option value="ASSET">ASSET</option><option value="LIABILITY">LIABILITY</option><option value="EXPENSE">EXPENSE</option><option value="INCOME">INCOME</option><option value="EQUITY">EQUITY</option></select></div>
+  <div><label>Sub Type</label><select name="sub_type"><option value="GENERAL">General</option><option value="BANK">Bank</option><option value="CASH">Cash</option></select></div>
+  <div><label>Opening</label><input type="number" name="opening_bal" value="0"></div>
+  <div style="display:flex;align-items:flex-end"><button class="btn green">Create</button></div></form></div>
+<div class="card"><table><tr><th>Account</th><th>Category</th><th>Type</th><th>Balance</th></tr>
+{% for a in accounts %}<tr><td><b>{{a['name']}}</b></td><td>{{a['category']}}</td><td>{{a['sub_type']}}</td><td><b>Rs. {{"{:,.0f}".format(a['balance'])}}</b></td></tr>{% endfor %}</table></div>
+
+{% elif page=='reports' %}
+<div class="no-print" style="margin-bottom:10px"><button onclick="window.print()" class="btn green">🖨️ Print SOCI & SOFP</button></div>
+<div class="tycoon-box"><div class="watermark">{{settings['shop_name']}}</div>
+  <h2 style="text-align:center;margin-top:0">{{settings['shop_name']}} — SOCI & SOFP</h2>
+  <h3>1. SOCI (Profit & Loss)</h3>
+  <table><tr><th>Particulars</th><th>Amount</th></tr>
+  {% for i in incomes %}<tr><td>{{i['name']}}</td><td style="color:var(--green)">{{"{:,.0f}".format(i['bal'])}}</td></tr>{% endfor %}
+  <tr><td>Closing Godam Stock</td><td style="color:var(--green)">{{"{:,.0f}".format(stock_val)}}</td></tr>
+  {% for e in expenses %}<tr><td>Less: {{e['name']}}</td><td style="color:var(--red)">({{"{:,.0f}".format(e['bal'])}})</td></tr>{% endfor %}
+  <tr style="background:#dcfce7"><th>NET PROFIT</th><th>Rs. {{"{:,.0f}".format(net_profit)}}</th></tr></table>
+  <h3>2. SOFP (Balance Sheet)</h3>
+  <div class="grid">
+    <div><table><tr><th colspan="2">ASSETS</th></tr>{% for a in assets %}<tr><td>{{a['name']}}</td><td>{{"{:,.0f}".format(a['bal'])}}</td></tr>{% endfor %}<tr style="background:#e0f2fe"><th>TOTAL</th><th>Rs. {{"{:,.0f}".format(tot_assets)}}</th></tr></table></div>
+    <div><table><tr><th colspan="2">LIABILITIES & EQUITY</th></tr>{% for l in liabilities %}<tr><td>{{l['name']}}</td><td>{{"{:,.0f}".format(l['bal'])}}</td></tr>{% endfor %}{% for eq in equities %}<tr><td>{{eq['name']}}</td><td>{{"{:,.0f}".format(eq['bal'])}}</td></tr>{% endfor %}<tr style="background:#e0f2fe"><th>TOTAL</th><th>Rs. {{"{:,.0f}".format(tot_liab_eq)}}</th></tr></table></div>
+  </div></div>
+
+{% elif page=='trial_balance' %}
+<div class="no-print" style="margin-bottom:10px"><button onclick="window.print()" class="btn green">🖨️ Print Trial Balance</button></div>
+<div class="card"><h2>⚖️ Trial Balance — {{settings['shop_name']}}</h2>
+<table><tr><th>Account</th><th>Category</th><th style="text-align:right">Debit</th><th style="text-align:right">Credit</th></tr>
+{% for r in rows %}<tr><td><b>{{r['name']}}</b></td><td><span class="badge b-amber">{{r['cat']}}</span></td><td style="text-align:right">{{"{:,.0f}".format(r['dr']) if r['dr'] else '-'}}</td><td style="text-align:right">{{"{:,.0f}".format(r['cr']) if r['cr'] else '-'}}</td></tr>{% endfor %}
+<tr style="background:#eef3ff"><th colspan="2">TOTAL</th><th style="text-align:right">{{"{:,.0f}".format(tot_dr)}}</th><th style="text-align:right">{{"{:,.0f}".format(tot_cr)}}</th></tr></table>
+{% if diff|abs >= 1 %}<div class="alert" style="background:#fff7e0;color:#8a5a00;border-color:#f2d9a0;border-left-color:var(--amber);margin-top:14px">⚠️ Trial balance mein <b>Rs. {{"{:,.0f}".format(diff|abs)}}</b> ka farq hai ({{'Debit' if diff>0 else 'Credit'}} zyada). Ye aam taur par opening balances (party / account) ke baraabar na hone se aata hai. Balance Sheet mein ye "Opening Balance Equity" ki line mein dikhta hai.</div>
+{% else %}<div class="alert" style="margin-top:14px">✅ Trial Balance barabar hai.</div>{% endif %}
+{% if bad %}<h3>❌ Unbalanced Vouchers</h3><table><tr><th>Ref#</th><th>Debit</th><th>Credit</th></tr>{% for b in bad %}<tr><td>{{b['ref_no']}}</td><td>{{"{:,.0f}".format(b['d'])}}</td><td>{{"{:,.0f}".format(b['cr'])}}</td></tr>{% endfor %}</table>{% endif %}
+{% if orphans %}<h3>⚠️ Ledger mein aise accounts jo COA mein nahi</h3><p>{% for o in orphans %}<span class="badge b-red">{{o['account_name']}}</span> {% endfor %}</p>{% endif %}
+<small style="color:#64748b">Note: Closing stock Trial Balance mein nahi aata (periodic method) — wo SOCI/SOFP mein jurta hai.</small></div>
+
+{% elif page=='settings' %}
+<div class="card"><h2>⚙️ Logo, Gmail, Letterhead & Security Settings</h2>
+<p>📱 <b>Mobile Wi-Fi Link:</b> <code>http://{{lan_ip}}:5000</code></p>
+<form method="POST" enctype="multipart/form-data" class="grid">
+  <div><label>Business Name</label><input name="shop_name" value="{{settings['shop_name']}}"></div>
+  <div><label>Address</label><input name="address" value="{{settings['address']}}"></div>
+  <div><label>Phone</label><input name="phone" value="{{settings['phone']}}"></div>
+  <div><label>Business Gmail</label><input name="gmail" value="{{settings['gmail']}}"></div>
+  <div><label>Upload Company Logo (PNG/JPG)</label><input type="file" name="logo_file" accept="image/*"></div>
+  <div><label>Letterhead Print</label><select name="print_header"><option value="1" {% if settings['print_header']==1 %}selected{% endif %}>Print Name, Gmail & Logo</option><option value="0" {% if settings['print_header']==0 %}selected{% endif %}>Printed Letterhead (Blank Top)</option></select></div>
+  <div><label>Admin User</label><input name="admin_user" value="{{settings['admin_user']}}"></div>
+  <div><label>Admin Pass</label><input type="password" name="admin_pass" placeholder="Naya password (khali = purana rahega)" autocomplete="new-password"></div>
+  <div><label>Operator User</label><input name="op_user" value="{{settings['op_user']}}"></div>
+  <div><label>Operator Pass</label><input type="password" name="op_pass" placeholder="Naya password (khali = purana rahega)" autocomplete="new-password"></div>
+  <div style="display:flex;align-items:flex-end"><button class="btn green">💾 Save All Settings</button></div>
+</form>{% if has_logo %}<div style="margin-top:10px"><b>Current Logo Preview:</b><br><img src="/static/logo.png" style="height:60px;border:1px solid #ccc;padding:4px;border-radius:6px"></div>{% endif %}</div>
+{% endif %}</div>{% endif %}</body></html>
